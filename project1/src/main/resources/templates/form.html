@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Spring Medicals - Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fde2e2, #e3f2fd);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #e53935;
+      padding: 15px 30px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      color: white;
+      font-size: 1.8rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .form-container {
+      flex: 1;
+      max-width: 700px;
+      background-color: #fff;
+      margin: 50px auto;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-container h2 {
+      margin-bottom: 25px;
+      color: #e53935;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="number"],
+    .form-group input[type="date"],
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      transition: border 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #e53935;
+      outline: none;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .form-actions input[type="submit"],
+    .form-actions input[type="reset"] {
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      background-color: #e53935;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .form-actions input:hover {
+      background-color: #b71c1c;
+    }
+
+    footer {
+      background-color: #e53935;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Spring Medicals</h1>
+    <nav>
+      <ul>
+        <li><a th:href="@{/home}">HOME</a></li>
+        <li><a th:href="@{/home}">CONTACT</a></li>
+        <li><a th:href="@{/about}">ABOUT</a></li>
+        <li><a th:href="@{/register}">BOOK APPOINTMENT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="form-container">
+    <h2>Book Your Appointment</h2>
+    <form action="#" th:action="@{/thankyou}" th:object="${clientData}" method="POST">
+      <div class="form-group">
+        <label for="fname">First Name:</label>
+        <input type="text" id="fname" placeholder="Enter your first name" th:field="*{clientFname}" required>
+      </div>
+      <div class="form-group">
+        <label for="lname">Last Name:</label>
+        <input type="text" id="lname" placeholder="Enter your last name" th:field="*{clientLname}" required>
+      </div>
+      <div class="form-group">
+        <label for="age">Age:</label>
+        <input type="number" id="age" placeholder="Enter your age" th:field="*{age}" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Contact Number:</label>
+        <input type="number" id="phone" placeholder="Enter your contact number" th:field="*{phoneNo}" required>
+      </div>
+      <div class="form-group">
+        <label for="address">Address:</label>
+        <input type="text" id="address" placeholder="Enter your address" th:field="*{address}" required>
+      </div>
+      <div class="form-group">
+        <label for="diagnosis">Diagnosis:</label>
+        <select id="diagnosis" th:field="*{diagnosis}" required>
+          <option value="" disabled selected>Select a diagnosis</option>
+          <option value="Fever">Fever</option>
+          <option value="Cold">Cold</option>
+          <option value="Headache">Headache</option>
+          <option value="Checkup">General Checkup</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="appointment-date">Appointment Date:</label>
+        <input type="date" id="appointment-date" th:field="*{appDate}" required>
+      </div>
+      <div class="form-group">
+        <label for="appointment-time">Available Time Slot:</label>
+        <select id="appointment-time" th:field="*{appTime}" required>
+          <option value="" disabled selected>Select a time slot</option>
+        </select>
+      </div>
+      <div class="form-actions">
+        <input type="reset" value="Reset">
+        <input type="submit" value="Submit">
+      </div>
+    </form>
+  </div>
+
+  <footer>
+    <p>Spring Medicals. Since 2024</p>
+    <p>Better Healthcare. Better People</p>
+  </footer>
+
+  <script>
+  const dateInput = document.getElementById("appointment-date");
+  const timeSelect = document.getElementById("appointment-time");
+
+  const today = new Date();
+  const maxDate = new Date();
+  maxDate.setDate(today.getDate() + 21);
+
+  function formatDate(date) {
+    const yyyy = date.getFullYear();
+    const mm = String(date.getMonth() + 1).padStart(2, '0');
+    const dd = String(date.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  dateInput.min = formatDate(today);
+  dateInput.max = formatDate(maxDate);
+
+  const weekdaySlots = [
+    { value: "10:00", label: "10:00 AM"},
+    { value: "11:00", label: "11:00 AM"},
+    { value: "12:00", label: "12:00 PM"},
+    { value: "15:00", label: "3:00 PM" },
+    { value: "16:00", label: "4:00 PM" },
+    { value: "17:00", label: "5:00 PM" },
+    { value: "18:00", label: "6:00 PM" }
+  ];
+
+  const weekendSlots = [
+    { value: "10:00", label: "10:00 AM"},
+    { value: "11:00", label: "11:00 AM"},
+    { value: "12:00", label: "12:00 AM"},
+    { value: "14:00", label: "2:00 PM" }
+  ];
+
+  dateInput.addEventListener("change", function () {
+    const selectedDate = new Date(this.value);
+    const day = selectedDate.getDay(); 
+    
+    let slots = (day === 0 || day === 6) ? weekendSlots : weekdaySlots;
+
+    timeSelect.innerHTML = '<option value="" disabled selected>Select a time slot</option>';
+    slots.forEach(slot => {
+      const option = document.createElement("option");
+      option.value = slot.value;
+      option.textContent = slot.label;
+      timeSelect.appendChild(option);
+    });
+  });
+</script>
+</body>
+</html>
